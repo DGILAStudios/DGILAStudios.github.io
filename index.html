@@ -1091,339 +1091,418 @@
 
     </footer>
 
-    <script>
+   
+<script>
 
-        const heroImage = document.querySelector(".hero-image");
-        const imageZoomModal = document.getElementById("imageZoomModal");
-        const imageZoomed = document.getElementById("imageZoomed");
+    // ==========================================
+    // IMAGE ZOOM - HERO IMAGE + DEMO IMAGE
+    // ==========================================
 
-        let zoomPointers = new Map();
-        let zoomStartDistance = 0;
-        let zoomStartScale = 1;
-        let zoomScale = 1;
-        let zoomStartX = 0;
-        let zoomStartY = 0;
-        let zoomTranslateX = 0;
-        let zoomTranslateY = 0;
+    const zoomableImages = document.querySelectorAll(
+        ".hero-image, .demo-example-image"
+    );
 
-        // Enable image zoom only on mobile-sized screens.
+    const imageZoomModal = document.getElementById("imageZoomModal");
+    const imageZoomed = document.getElementById("imageZoomed");
 
-        function setupImageZoom() {
+    let zoomPointers = new Map();
+    let zoomStartDistance = 0;
+    let zoomStartScale = 1;
+    let zoomScale = 1;
+    let zoomStartX = 0;
+    let zoomStartY = 0;
+    let zoomTranslateX = 0;
+    let zoomTranslateY = 0;
 
-            if (window.matchMedia("(max-width: 600px)").matches) {
 
-                heroImage.style.cursor = "zoom-in";
+    // Enable image zoom only on mobile-sized screens.
 
-                heroImage.setAttribute("tabindex", "0");
-                heroImage.setAttribute("role", "button");
-                heroImage.setAttribute("aria-label", "Tap to enlarge image");
+    function setupImageZoom() {
 
-                heroImage.addEventListener("click", openImageZoom);
-                heroImage.addEventListener("keydown", handleHeroImageKeydown);
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
 
-            } else {
+        zoomableImages.forEach(image => {
 
-                heroImage.style.cursor = "";
+            image.removeEventListener("click", openImageZoom);
+            image.removeEventListener("keydown", handleImageKeydown);
 
-                heroImage.removeAttribute("tabindex");
-                heroImage.removeAttribute("role");
-                heroImage.removeAttribute("aria-label");
+            if (isMobile) {
 
-                heroImage.removeEventListener("click", openImageZoom);
-                heroImage.removeEventListener("keydown", handleHeroImageKeydown);
+                image.style.cursor = "zoom-in";
 
-                closeImageZoom();
-            }
+                image.setAttribute("tabindex", "0");
+                image.setAttribute("role", "button");
+                image.setAttribute("aria-label", "Tap to enlarge image");
 
-        }
-
-        function handleHeroImageKeydown(event) {
-
-            if (event.key === "Enter" || event.key === " ") {
-
-                event.preventDefault();
-                openImageZoom();
-
-            }
-
-        }
-
-        setupImageZoom();
-
-        window.addEventListener("resize", setupImageZoom);
-
-        function openImageZoom() {
-
-            zoomScale = 1;
-            zoomTranslateX = 0;
-            zoomTranslateY = 0;
-
-            zoomPointers.clear();
-
-            updateZoomTransform();
-
-            imageZoomModal.classList.add("open");
-
-            document.body.style.overflow = "hidden";
-
-        }
-
-        function closeImageZoom() {
-
-            imageZoomModal.classList.remove("open");
-
-            document.body.style.overflow = "";
-
-            zoomPointers.clear();
-
-        }
-
-        function updateZoomTransform() {
-
-            imageZoomed.style.transform =
-                `translate(${zoomTranslateX}px, ${zoomTranslateY}px) scale(${zoomScale})`;
-
-        }
-
-        function pointerDistance(a, b) {
-
-            return Math.hypot(a.x - b.x, a.y - b.y);
-
-        }
-
-        imageZoomed.addEventListener("pointerdown", event => {
-
-            event.preventDefault();
-
-            imageZoomed.setPointerCapture(event.pointerId);
-
-            zoomPointers.set(event.pointerId, {
-                x: event.clientX,
-                y: event.clientY
-            });
-
-            if (zoomPointers.size === 2) {
-
-                const points = [...zoomPointers.values()];
-
-                zoomStartDistance = pointerDistance(points[0], points[1]);
-                zoomStartScale = zoomScale;
+                image.addEventListener("click", openImageZoom);
+                image.addEventListener("keydown", handleImageKeydown);
 
             } else {
 
-                zoomStartX = event.clientX - zoomTranslateX;
-                zoomStartY = event.clientY - zoomTranslateY;
+                image.style.cursor = "";
+
+                image.removeAttribute("tabindex");
+                image.removeAttribute("role");
+                image.removeAttribute("aria-label");
 
             }
 
         });
 
-        imageZoomed.addEventListener("pointermove", event => {
+        if (!isMobile && imageZoomModal.classList.contains("open")) {
+            closeImageZoom();
+        }
 
-            if (!zoomPointers.has(event.pointerId)) return;
+    }
 
-            zoomPointers.set(event.pointerId, {
-                x: event.clientX,
-                y: event.clientY
-            });
 
-            if (zoomPointers.size === 2) {
+    // Keyboard accessibility.
 
-                const points = [...zoomPointers.values()];
+    function handleImageKeydown(event) {
 
-                const distance = pointerDistance(points[0], points[1]);
+        if (event.key === "Enter" || event.key === " ") {
 
-                if (zoomStartDistance > 0) {
+            event.preventDefault();
+            openImageZoom(event);
 
-                    zoomScale = Math.min(
-                        5,
-                        Math.max(1, zoomStartScale * distance / zoomStartDistance)
-                    );
+        }
 
-                    if (zoomScale === 1) {
+    }
 
-                        zoomTranslateX = 0;
-                        zoomTranslateY = 0;
 
-                    }
+    setupImageZoom();
 
-                    updateZoomTransform();
+    window.addEventListener("resize", setupImageZoom);
+
+
+    // Open image zoom.
+
+    function openImageZoom(event) {
+
+        if (!window.matchMedia("(max-width: 600px)").matches) return;
+
+        const clickedImage = event.currentTarget;
+
+        imageZoomed.src = clickedImage.src;
+        imageZoomed.alt = clickedImage.alt;
+
+        zoomScale = 1;
+        zoomTranslateX = 0;
+        zoomTranslateY = 0;
+
+        zoomPointers.clear();
+        zoomStartDistance = 0;
+
+        updateZoomTransform();
+
+        imageZoomModal.classList.add("open");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    // Close image zoom.
+
+    function closeImageZoom() {
+
+        imageZoomModal.classList.remove("open");
+
+        document.body.style.overflow = "";
+
+        zoomPointers.clear();
+
+        zoomScale = 1;
+        zoomTranslateX = 0;
+        zoomTranslateY = 0;
+
+        zoomStartDistance = 0;
+
+        updateZoomTransform();
+
+    }
+
+
+    // Update image position and scale.
+
+    function updateZoomTransform() {
+
+        imageZoomed.style.transform =
+            `translate(${zoomTranslateX}px, ${zoomTranslateY}px) scale(${zoomScale})`;
+
+    }
+
+
+    // Calculate distance between two fingers.
+
+    function pointerDistance(a, b) {
+
+        return Math.hypot(a.x - b.x, a.y - b.y);
+
+    }
+
+
+    // Pointer down: start moving or pinching.
+
+    imageZoomed.addEventListener("pointerdown", event => {
+
+        event.preventDefault();
+
+        imageZoomed.setPointerCapture(event.pointerId);
+
+        zoomPointers.set(event.pointerId, {
+            x: event.clientX,
+            y: event.clientY
+        });
+
+        if (zoomPointers.size === 2) {
+
+            const points = [...zoomPointers.values()];
+
+            zoomStartDistance = pointerDistance(points[0], points[1]);
+            zoomStartScale = zoomScale;
+
+        } else {
+
+            zoomStartX = event.clientX - zoomTranslateX;
+            zoomStartY = event.clientY - zoomTranslateY;
+
+        }
+
+    });
+
+
+    // Pointer move: pan or pinch zoom.
+
+    imageZoomed.addEventListener("pointermove", event => {
+
+        if (!zoomPointers.has(event.pointerId)) return;
+
+        event.preventDefault();
+
+        zoomPointers.set(event.pointerId, {
+            x: event.clientX,
+            y: event.clientY
+        });
+
+        if (zoomPointers.size === 2) {
+
+            const points = [...zoomPointers.values()];
+
+            const distance = pointerDistance(points[0], points[1]);
+
+            if (zoomStartDistance > 0) {
+
+                zoomScale = Math.min(
+                    5,
+                    Math.max(1, zoomStartScale * distance / zoomStartDistance)
+                );
+
+                if (zoomScale === 1) {
+
+                    zoomTranslateX = 0;
+                    zoomTranslateY = 0;
 
                 }
-
-            } else if (zoomScale > 1) {
-
-                zoomTranslateX = event.clientX - zoomStartX;
-                zoomTranslateY = event.clientY - zoomStartY;
 
                 updateZoomTransform();
 
             }
 
-        });
+        } else if (zoomScale > 1) {
 
-        function endZoomPointer(event) {
-
-            zoomPointers.delete(event.pointerId);
-
-            if (zoomPointers.size === 1) {
-
-                const remaining = [...zoomPointers.values()][0];
-
-                zoomStartX = remaining.x - zoomTranslateX;
-                zoomStartY = remaining.y - zoomTranslateY;
-
-            } else if (zoomPointers.size === 0) {
-
-                zoomStartDistance = 0;
-
-            }
-
-        }
-
-        imageZoomed.addEventListener("pointerup", endZoomPointer);
-        imageZoomed.addEventListener("pointercancel", endZoomPointer);
-
-        imageZoomed.addEventListener("dblclick", event => {
-
-            event.preventDefault();
-
-            zoomScale = zoomScale > 1 ? 1 : 2;
-
-            if (zoomScale === 1) {
-
-                zoomTranslateX = 0;
-                zoomTranslateY = 0;
-
-            }
+            zoomTranslateX = event.clientX - zoomStartX;
+            zoomTranslateY = event.clientY - zoomStartY;
 
             updateZoomTransform();
 
-        });
+        }
 
-        document.addEventListener("keydown", event => {
+    });
 
-            if (
-                event.key === "Escape" &&
-                imageZoomModal.classList.contains("open")
-            ) {
 
-                closeImageZoom();
+    // Pointer up.
 
-            }
+    function endZoomPointer(event) {
 
-        });
+        zoomPointers.delete(event.pointerId);
 
-        const demoModal = document.getElementById("demoModal");
-        const demoVideo = document.getElementById("demoVideo");
+        if (zoomPointers.size === 1) {
 
-        function openDemo() {
+            const remaining = [...zoomPointers.values()][0];
 
-            demoModal.classList.add("open");
+            zoomStartX = remaining.x - zoomTranslateX;
+            zoomStartY = remaining.y - zoomTranslateY;
 
-            document.body.style.overflow = "hidden";
+        } else if (zoomPointers.size === 0) {
 
-            // Stop playback and reset the video before starting it again.
+            zoomStartDistance = 0;
 
-            demoVideo.pause();
+        }
 
-            const startFromBeginning = () => {
+    }
 
-                demoVideo.currentTime = 0;
+    imageZoomed.addEventListener("pointerup", endZoomPointer);
+    imageZoomed.addEventListener("pointercancel", endZoomPointer);
+    imageZoomed.addEventListener("lostpointercapture", endZoomPointer);
 
-                // Start playback after the browser has applied the seek.
 
-                const playFromStart = () => {
+    // Double click zoom.
 
-                    demoVideo.removeEventListener("seeked", playFromStart);
+    imageZoomed.addEventListener("dblclick", event => {
 
-                    demoVideo.play().catch(error => {
+        event.preventDefault();
 
-                        console.warn(
-                            "The demo video could not autoplay:",
-                            error
-                        );
+        zoomScale = zoomScale > 1 ? 1 : 2;
 
-                    });
+        if (zoomScale === 1) {
 
-                };
+            zoomTranslateX = 0;
+            zoomTranslateY = 0;
 
-                if (demoVideo.currentTime === 0) {
+        }
 
-                    demoVideo.play().catch(error => {
+        updateZoomTransform();
 
-                        console.warn(
-                            "The demo video could not autoplay:",
-                            error
-                        );
+    });
 
-                    });
 
-                } else {
+    // Close image zoom when tapping outside.
 
-                    demoVideo.addEventListener(
-                        "seeked",
-                        playFromStart,
-                        { once: true }
+    imageZoomModal.addEventListener("click", event => {
+
+        if (event.target === imageZoomModal) {
+            closeImageZoom();
+        }
+
+    });
+
+
+    // ==========================================
+    // VIDEO DEMO MODAL
+    // ==========================================
+
+    const demoModal = document.getElementById("demoModal");
+    const demoVideo = document.getElementById("demoVideo");
+
+
+    function openDemo() {
+
+        demoModal.classList.add("open");
+
+        document.body.style.overflow = "hidden";
+
+        // Stop playback and reset the video.
+
+        demoVideo.pause();
+
+        const startFromBeginning = () => {
+
+            demoVideo.currentTime = 0;
+
+            const playFromStart = () => {
+
+                demoVideo.removeEventListener("seeked", playFromStart);
+
+                demoVideo.play().catch(error => {
+
+                    console.warn(
+                        "The demo video could not autoplay:",
+                        error
                     );
 
-                }
+                });
 
             };
 
-            if (demoVideo.readyState >= 1) {
+            if (demoVideo.currentTime === 0) {
 
-                startFromBeginning();
+                demoVideo.play().catch(error => {
+
+                    console.warn(
+                        "The demo video could not autoplay:",
+                        error
+                    );
+
+                });
 
             } else {
 
                 demoVideo.addEventListener(
-                    "loadedmetadata",
-                    startFromBeginning,
+                    "seeked",
+                    playFromStart,
                     { once: true }
                 );
 
-                demoVideo.load();
-
             }
+
+        };
+
+
+        if (demoVideo.readyState >= 1) {
+
+            startFromBeginning();
+
+        } else {
+
+            demoVideo.addEventListener(
+                "loadedmetadata",
+                startFromBeginning,
+                { once: true }
+            );
+
+            demoVideo.load();
 
         }
 
-        function closeDemo() {
+    }
 
-            demoVideo.pause();
 
-            // Leave it ready to start from the beginning next time.
+    function closeDemo() {
 
-            if (demoVideo.readyState >= 1) {
+        demoVideo.pause();
 
-                demoVideo.currentTime = 0;
-
-            }
-
-            demoModal.classList.remove("open");
-
-            document.body.style.overflow = "";
-
+        if (demoVideo.readyState >= 1) {
+            demoVideo.currentTime = 0;
         }
 
-        document.addEventListener("keydown", function(event) {
+        demoModal.classList.remove("open");
 
-            if (
-                event.key === "Escape" &&
-                demoModal.classList.contains("open")
-            ) {
+        document.body.style.overflow = "";
 
+    }
+
+
+    // ==========================================
+    // KEYBOARD - ESCAPE
+    // ==========================================
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+            if (imageZoomModal.classList.contains("open")) {
+                closeImageZoom();
+            }
+
+            if (demoModal.classList.contains("open")) {
                 closeDemo();
-
             }
 
-        });
+        }
 
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+    });
 
-    </script>
+
+    // ==========================================
+    // AUTOMATIC COPYRIGHT YEAR
+    // ==========================================
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
+
 
 </body>
 </html>
