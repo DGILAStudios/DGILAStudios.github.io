@@ -325,13 +325,49 @@
             text-align: center;
         }
         
-         .demo-example-heading p.yellow {
-        color: #EFB810 !important;
-        font-size: 18px;
-        font-weight: bold;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 16px;
+        .demo-example-heading p.yellow {
+            display: inline-block;
+            position: relative;
+            padding: 10px 22px;
+            margin-bottom: 20px;
+            color: #EFB810 !important;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, rgba(20, 38, 65, 0.88), rgba(7, 17, 34, 0.72));
+            border: 1px solid rgba(239, 184, 16, 0.58);
+            border-radius: 3px;
+            box-shadow: 0 0 18px rgba(239, 184, 16, 0.10), inset 0 0 14px rgba(239, 184, 16, 0.04);
+        }
+
+        .demo-example-heading p.yellow::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border: 1px solid rgba(239, 184, 16, 0.12);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .demo-example-cta {
+            max-width: 580px;
+            margin: 26px auto 0;
+            padding: 22px 24px;
+            border: 1px solid rgba(55, 160, 255, 0.24);
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(10, 31, 58, 0.72), rgba(5, 15, 31, 0.55));
+            box-shadow: 0 10px 30px rgba(0, 80, 180, 0.10);
+        }
+
+        .demo-example-cta p {
+            color: #c4d4e9;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .demo-example-cta .button {
+            display: inline-flex;
         }
 		
 
@@ -818,6 +854,7 @@
                 <div class="feature">Unternehmensschulungen</div>
                 <div class="feature">Individuelle Inhalte</div>
                 <div class="feature">Interaktives Lernen</div>
+                <div class="feature">Selbstständige Lernende &amp; Studierende</div>
             </div>
 
             <!-- MAIN ACTION BUTTONS -->
@@ -893,6 +930,19 @@
         alt="Beispiel einer individuellen Quiz-App von DGILA Studios mit einer kostenlosen Demo mit 15 Fragen"
         loading="lazy"
     >
+
+    <div class="demo-example-cta">
+        <p>
+            Möchten Sie eine kostenlose Demo mit 15 Fragen auf Basis Ihrer eigenen Lernmaterialien oder Inhalte?
+            Kontaktieren Sie uns – wir zeigen Ihnen, wie Ihre Quiz-App aussehen könnte.
+        </p>
+        <a
+            class="button button-primary"
+            href="mailto:dgila.studios@gmail.com?subject=Anfrage%20f%C3%BCr%20eine%20kostenlose%20Quiz-App-Demo"
+        >
+            KOSTENLOSE DEMO ANFRAGEN ✉
+        </a>
+    </div>
 
 </section>
 
