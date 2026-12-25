@@ -326,12 +326,76 @@
         }
 
          .demo-example-heading p.yellow {
-        color: #EFB810 !important;
-        font-size: 18px;
-        font-weight: bold;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 16px;
+            display: inline-block;
+            position: relative;
+            padding: 10px 22px;
+            margin-bottom: 22px;
+            color: #EFB810 !important;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, rgba(239, 184, 16, 0.10), rgba(8, 24, 48, 0.72));
+            border: 1px solid rgba(239, 184, 16, 0.48);
+            border-radius: 4px;
+            box-shadow: 0 0 22px rgba(239, 184, 16, 0.08), inset 0 0 18px rgba(239, 184, 16, 0.04);
+            text-shadow: 0 0 12px rgba(239, 184, 16, 0.18);
+        }
+
+        .demo-cta {
+            max-width: 620px;
+            margin: 28px auto 0;
+            padding: 25px 22px;
+            text-align: center;
+            border: 1px solid rgba(55, 160, 255, 0.25);
+            border-radius: 9px;
+            background: linear-gradient(135deg, rgba(10, 35, 66, 0.72), rgba(5, 15, 32, 0.92));
+            box-shadow: 0 12px 35px rgba(0, 100, 255, 0.10);
+        }
+
+        .demo-cta h3 {
+            color: #f4f7ff;
+            font-size: clamp(18px, 3vw, 22px);
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .demo-cta h3 span {
+            color: #16baff;
+        }
+
+        .demo-cta p {
+            color: #aabbd3;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 520px;
+            margin: 0 auto 18px;
+        }
+
+        .demo-cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            border: 1px solid #27baff;
+            border-radius: 5px;
+            background: linear-gradient(100deg, #078de8, #13baff);
+            box-shadow: 0 5px 20px rgba(0, 153, 255, 0.20);
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .demo-cta-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 7px 25px rgba(0, 153, 255, 0.30);
+        }
+
+        .demo-cta-button:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 4px;
         }
 		
 
@@ -816,6 +880,7 @@
                 <div class="feature">Formation en entreprise</div>
                 <div class="feature">Contenu personnalisé</div>
                 <div class="feature">Apprentissage interactif</div>
+                <div class="feature">Étudiants et apprenants indépendants</div>
             </div>
 
             <!-- MAIN ACTION BUTTONS -->
@@ -891,6 +956,21 @@
         alt="Exemple d’application quiz personnalisée DGILA Studios avec une démo gratuite de 15 questions"
         loading="lazy"
     >
+
+    <div class="demo-cta">
+        <h3>Vous souhaitez une <span>démo gratuite</span> adaptée à vos contenus&nbsp;?</h3>
+        <p>
+            Découvrez comment vos documents ou votre banque de questions peuvent devenir
+            une application de quiz interactive. Contactez-nous pour demander une démo gratuite
+            de 15 questions, sans engagement.
+        </p>
+        <a
+            class="demo-cta-button"
+            href="mailto:dgila.studios@gmail.com?subject=Demande%20de%20d%C3%A9mo%20gratuite%20de%2015%20questions"
+        >
+            DEMANDER UNE DÉMO GRATUITE ✉
+        </a>
+    </div>
 
 </section>
 
@@ -1474,7 +1554,3 @@
         new Date().getFullYear();
 
 </script>
-
-
-</body>
-</html>
