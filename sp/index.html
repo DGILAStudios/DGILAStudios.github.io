@@ -1,13 +1,12 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>DGILA Studios | Custom Quiz Apps</title>
+    <title>DGILA Studios | Aplicaciones de Tests Personalizadas</title>
 
-    <meta name="description" content="Custom quiz apps for academies, businesses, training centers and educators. Turn your content into interactive learning experiences with DGILA Studios.">
+    <meta name="description" content="Aplicaciones de tests personalizadas para academias, empresas, centros de formación y docentes. Convierte tus contenidos en experiencias de aprendizaje interactivas con DGILA Studios.">
 
     <meta name="theme-color" content="#030817">
 
@@ -74,14 +73,13 @@
         }
 
         /* LANGUAGE SELECTOR */
-
         .language-switcher {
             position: absolute;
             top: 18px;
             right: max(18px, calc((100vw - 1200px) / 2));
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             padding: 7px 10px;
             border: 1px solid rgba(55, 160, 255, 0.28);
             border-radius: 999px;
@@ -92,6 +90,12 @@
             font-weight: 700;
             letter-spacing: 0.35px;
             transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .language-switcher a {
+            display: inline-flex;
+            border-radius: 50%;
+            text-decoration: none;
         }
 
         .language-switcher img {
@@ -223,7 +227,7 @@
             background: rgba(10, 35, 66, 0.5);
         }
 
-        /* DEMO BUTTON */
+        /* Demo: slightly more prominent than the other secondary buttons */
 
         .button-demo {
             color: #ffffff;
@@ -267,15 +271,20 @@
             text-align: center;
         }
 
-         .demo-example-heading p.yellow {
-        color: #EFB810 !important;
-        font-size: 18px;
-        font-weight: bold;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 16px;
+        .demo-example-heading p.yellow {
+            display: inline-block;
+            color: #EFB810 !important;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            padding: 9px 18px;
+            border: 1px solid rgba(239, 184, 16, 0.55);
+            border-radius: 5px;
+            background: linear-gradient(135deg, rgba(239, 184, 16, 0.10), rgba(239, 184, 16, 0.03));
+            box-shadow: 0 0 18px rgba(239, 184, 16, 0.10);
         }
-        
 
         .demo-example-heading {
             margin-bottom: 24px;
@@ -313,29 +322,60 @@
             box-shadow: 0 12px 40px rgba(0, 100, 255, 0.12);
         }
 
-        .demo-example-cta {
-            max-width: 590px;
-            margin: 26px auto 0;
-            padding: 22px 24px;
-            border: 1px solid rgba(22, 186, 255, 0.3);
-            border-radius: 10px;
-            background: linear-gradient(135deg, rgba(10, 35, 66, 0.58), rgba(3, 8, 23, 0.88));
-            box-shadow: 0 10px 35px rgba(0, 100, 255, 0.09);
+        /* FREE DEMO CTA */
+
+        .demo-cta {
+            max-width: 650px;
+            margin: 28px auto 0;
+            padding: 25px 22px;
+            border: 1px solid rgba(55, 160, 255, 0.28);
+            border-radius: 9px;
+            background: linear-gradient(135deg, rgba(10, 35, 66, 0.82), rgba(7, 20, 42, 0.92));
+            box-shadow: 0 12px 35px rgba(0, 100, 255, 0.10);
+            text-align: center;
         }
 
-        .demo-example-cta p {
-            color: #c3d2e8;
-            font-size: 15px;
-            line-height: 1.75;
-            margin-bottom: 17px;
-        }
-
-        .demo-example-cta strong {
+        .demo-cta h3 {
             color: #f4f7ff;
+            font-size: clamp(19px, 3vw, 23px);
+            line-height: 1.35;
+            margin-bottom: 12px;
         }
 
-        .demo-example-cta .button {
-            margin-top: 2px;
+        .demo-cta p {
+            color: #aabbd3;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .demo-cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 20px;
+            border: 1px solid #27baff;
+            border-radius: 5px;
+            color: #ffffff;
+            background: linear-gradient(100deg, #078de8, #13baff);
+            box-shadow: 0 6px 22px rgba(0, 153, 255, 0.2);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .demo-cta-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 8px 26px rgba(0, 153, 255, 0.3);
+        }
+
+        .demo-cta-button:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 4px;
         }
 
         /* VIDEO MODAL */
@@ -577,12 +617,8 @@
             color: #c9d9ef;
         }
 
-        /* IMAGE ZOOM */
-
-        .image-zoom-hint {
-            display: none;
-        }
-
+        /* IMAGE ZOOM: hidden by default, enabled only on mobile */
+        .image-zoom-hint,
         .image-zoom-modal {
             display: none;
         }
@@ -627,66 +663,63 @@
             main {
                 padding: 30px 16px 45px;
             }
-
             .hero-image {
-                width: calc(100% + 32px);
-                max-width: none;
-                height: auto;
-                margin: 0 -16px 30px;
-                border-radius: 0;
-                cursor: zoom-in;
+                 width: calc(100% + 32px);
+                 max-width: none;
+                 height: auto;
+                 margin: 0 -16px 30px;
+                 border-radius: 0;
+                 cursor: zoom-in;
             }
 
             .image-zoom-hint {
-                display: block;
-                margin: -18px 0 28px;
-                color: #8192ad;
-                font-size: 12px;
-                text-align: center;
+                 display: block;
+                 margin: -18px 0 28px;
+                 color: #8192ad;
+                 font-size: 12px;
+                 text-align: center;
             }
 
             .image-zoom-modal {
-                position: fixed;
-                inset: 0;
-                z-index: 2000;
-                display: none;
-                align-items: center;
-                justify-content: center;
-                padding: 12px;
-                background: rgba(0, 5, 17, 0.96);
+                 position: fixed;
+                 inset: 0;
+                 z-index: 2000;
+                 display: none;
+                 align-items: center;
+                 justify-content: center;
+                 padding: 12px;
+                 background: rgba(0, 5, 17, 0.96);
             }
 
-            .image-zoom-modal.open {
-                display: flex;
-            }
+            .image-zoom-modal.open { display: flex; }
 
             .image-zoom-modal img {
-                display: block;
-                max-width: 100%;
-                max-height: 92vh;
-                width: auto;
-                height: auto;
-                object-fit: contain;
-                touch-action: none;
-                user-select: none;
-                -webkit-user-drag: none;
-                transform-origin: center center;
-                cursor: zoom-in;
+                 display: block;
+                 max-width: 100%;
+                 max-height: 92vh;
+                 width: auto;
+                 height: auto;
+                 object-fit: contain;
+                 touch-action: none;
+                 user-select: none;
+                 -webkit-user-drag: none;
+                 transform-origin: center center;
+                 cursor: zoom-in;
             }
 
             .image-zoom-close {
-                position: absolute;
-                top: 12px;
-                right: 12px;
-                z-index: 1;
-                width: 42px;
-                height: 42px;
-                border: 1px solid rgba(55, 160, 255, 0.4);
-                border-radius: 6px;
-                background: rgba(10, 35, 66, 0.95);
-                color: white;
-                font-size: 28px;
-                cursor: pointer;
+                 position: absolute;
+                 top: 12px;
+                 right: 12px;
+                 z-index: 1;
+                 width: 42px;
+                 height: 42px;
+                 border: 1px solid rgba(55, 160, 255, 0.4);
+                 border-radius: 6px;
+                 background: rgba(10, 35, 66, 0.95);
+                 color: white;
+                 font-size: 28px;
+                 cursor: pointer;
             }
 
             .description {
@@ -715,20 +748,6 @@
                 text-align: center;
                 white-space: normal;
                 font-size: 11px;
-            }
-
-            /* CUSTOM APP IMAGE ON MOBILE */
-
-            .demo-example {
-                margin-top: 45px;
-            }
-
-            .demo-example-heading p {
-                font-size: 14px;
-            }
-
-            .demo-example-image {
-                border-radius: 6px;
             }
 
             .brochure {
@@ -781,6 +800,15 @@
             .video-container video {
                 max-height: 65vh;
             }
+
+            .demo-cta {
+                padding: 22px 16px;
+            }
+
+            .demo-cta-button {
+                width: 100%;
+                padding: 13px 12px;
+            }
         }
 
         @media (max-width: 360px) {
@@ -790,32 +818,25 @@
         }
     </style>
 </head>
-
 <body>
 
     <!-- HEADER -->
 
     <header>
-
-        <nav class="language-switcher" aria-label="Select language">
-
-            <a href="https://dgilastudios.github.io/sp/" aria-label="Spanish" title="Spanish">
-                <img src="ESP-languaje.png" alt="Spanish flag">
+        <nav class="language-switcher" aria-label="Seleccionar idioma">
+             <a href="https://dgilastudios.github.io/" aria-label="Inglés" title="English">
+                <img src="../EN-languaje.png" alt="Bandera de Inglaterra">
             </a>
-
-            <a href="https://dgilastudios.github.io/fr/" aria-label="Français" title="Français">
-                <img src="FR-languaje.png" alt="French flag">
+           <a href="https://dgilastudios.github.io/fr/" aria-label="Francés" title="Français">
+                <img src="../FR-languaje.png" alt="Bandera de Francia">
             </a>
-
-            <a href="https://dgilastudios.github.io/de/" aria-label="Deutsch" title="Deutsch">
-                <img src="DE-languaje.png" alt="German flag">
+            <a href="https://dgilastudios.github.io/de/" aria-label="Alemán" title="Deutsch">
+                <img src="../DE-languaje.png" alt="Bandera de Alemania">
             </a>
-
         </nav>
-
         <img
             class="logo-image"
-            src="Logo.png"
+            src="../Logo.png"
             alt="DGILA Studios logo"
         >
 
@@ -824,9 +845,8 @@
         </div>
 
         <div class="header-label">
-            Interactive Learning
+            Aprendizaje interactivo
         </div>
-
     </header>
 
     <main>
@@ -838,32 +858,29 @@
             <img
                 class="hero-image"
                 src="header.jpg"
-                alt="DGILA Studios — Play, Learn, Master. Custom quiz apps for academies and businesses."
+                alt="DGILA Studios — Juega, aprende y domina. Aplicaciones de tests para academias y empresas."
             >
+            <p class="image-zoom-hint">Toca la imagen para ampliarla · Pellizca para hacer zoom</p>
 
-            <p class="image-zoom-hint">
-                Tap the image to enlarge it · Pinch to zoom
-            </p>
-
-            <p class="eyebrow">Learning through interaction</p>
+            <p class="eyebrow">Aprender jugando</p>
 
             <h1>
-                Custom Quiz Apps for<br>
-                <span>Academies &amp; Businesses</span>
+                Apps de tests personalizadas para<br>
+                <span>Academias y empresas</span>
             </h1>
 
             <p class="description">
-                Turn your educational materials, training resources and
-                question banks into engaging interactive quiz apps.
-                Tailored to your content, your audience and your goals.
+                Convierte tus materiales educativos, recursos formativos y
+                bancos de preguntas en aplicaciones de tests interactivas.
+                Adaptadas a tus contenidos, tu público y tus objetivos.
             </p>
 
             <div class="features">
-                <div class="feature">Educational Apps</div>
-                <div class="feature">Corporate Training</div>
-                <div class="feature">Custom Content</div>
-                <div class="feature">Interactive Learning</div>
-                <div class="feature">Independent Learners &amp; Students</div>
+                <div class="feature">Educación</div>
+                <div class="feature">Formación empresarial</div>
+                <div class="feature">Contenido personalizado</div>
+                <div class="feature">Aprendizaje interactivo</div>
+                <div class="feature">Estudiantes y aprendices independientes</div>
             </div>
 
             <!-- MAIN ACTION BUTTONS -->
@@ -876,14 +893,14 @@
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    EXPLORE OUR APPS ↗
+                    DESCUBRE NUESTRAS APPS ↗
                 </a>
 
                 <a
                     class="button button-secondary"
-                    href="mailto:dgila.studios@gmail.com?subject=Custom%20Quiz%20App%20Inquiry"
+                    href="mailto:dgila.studios@gmail.com?subject=Consulta%20sobre%20app%20de%20tests%20personalizada"
                 >
-                    CONTACT US ✉
+                    CONTACTA ✉
                 </a>
 
                 <button
@@ -894,68 +911,68 @@
                     aria-controls="demoModal"
                 >
                     <span class="play-icon" aria-hidden="true">▶</span>
-                    WATCH APP DEMO
+                    VER DEMOSTRACIÓN
                 </button>
 
                 <a
                     class="button button-secondary"
                     href="#brochure"
                 >
-                    VIEW BROCHURE ↓
+                    VER DOSSIER ↓
                 </a>
 
             </div>
 
             <p class="note">
-                Discover our quiz apps and custom learning solutions.
+                Descubre nuestras apps de tests y soluciones de aprendizaje personalizadas.
             </p>
 
         </section>
 
-        <!-- CUSTOM APP EXAMPLE -->
+<!-- EJEMPLO DE APP PERSONALIZADA -->
 
-        <section class="demo-example">
+<section class="demo-example">
 
-            <div class="demo-example-heading">
+    <div class="demo-example-heading">
 
-                <p class="yellow">A practical example</p>
+        <p class="yellow">Un ejemplo práctico</p>
 
-                <h2>
-                    Your Content.<br>
-                    <span>Your Own Quiz App.</span>
-                </h2>
+        <h2>
+            Tu contenido.<br>
+            <span>Tu propia app de quiz.</span>
+        </h2>
 
-                <p>
-                    See how your study materials can become an interactive
-                    learning experience, designed around your content
-                    and your audience.
-                </p>
+        <p>
+            Descubre cómo tus materiales de estudio pueden convertirse
+            en una experiencia de aprendizaje interactiva, diseñada
+            en torno a tus contenidos y a tu público.
+        </p>
 
-            </div>
+    </div>
 
-            <img
-                class="demo-example-image"
-                src="demoquiz.jpg"
-                alt="DGILA Studios custom quiz app example with a free 15-question demo"
-                loading="lazy"
-            >
+    <img
+        class="demo-example-image"
+        src="demoquiz.jpg"
+        alt="Ejemplo de app de quiz personalizada de DGILA Studios con una demo gratuita de 15 preguntas"
+        loading="lazy"
+    >
 
-            <div class="demo-example-cta">
-                <p>
-                    <strong>Want to see your own content turned into a quiz app?</strong><br>
-                    Get in touch to request a free, no-obligation demo with 15 questions
-                    based on your materials.
-                </p>
+    <div class="demo-cta">
+        <h3>¿Quieres una demo gratuita adaptada a tus contenidos?</h3>
+        <p>
+            Descubre cómo tus documentos o tu banco de preguntas pueden convertirse
+            en una app de quiz interactiva. Contacta con nosotros y solicita una
+            demo gratuita de 15 preguntas, sin compromiso.
+        </p>
+        <a
+            class="demo-cta-button"
+            href="mailto:dgila.studios@gmail.com?subject=Solicitud%20de%20demo%20gratuita%20de%2015%20preguntas"
+        >
+            SOLICITAR DEMO GRATUITA ✉
+        </a>
+    </div>
 
-                <a
-                    class="button button-primary"
-                    href="mailto:dgila.studios@gmail.com?subject=Free%2015-Question%20Quiz%20App%20Demo"
-                >
-                    REQUEST YOUR FREE DEMO ✉
-                </a>
-            </div>
-
-        </section>
+</section>
 
         <!-- PDF BROCHURE SECTION -->
 
@@ -963,15 +980,15 @@
 
             <div class="brochure-heading">
 
-                <p class="eyebrow">Our services</p>
+                <p class="eyebrow">Nuestros servicios</p>
 
                 <h2>
-                    Discover Our <span>Solutions</span>
+                    Descubre nuestras <span>soluciones</span>
                 </h2>
 
                 <p>
-                    Explore our brochure to learn about our custom quiz apps,
-                    available options, pricing and development process.
+                    Consulta nuestro dossier para conocer nuestras apps de tests personalizadas,
+                    las opciones disponibles, los precios y el proceso de desarrollo.
                 </p>
 
             </div>
@@ -986,7 +1003,7 @@
 
                         <div>
                             <strong>DGILA Studios</strong>
-                            <small>Custom Quiz Apps · Service Brochure</small>
+                            <small>Apps de tests personalizadas · Dossier del servicio</small>
                         </div>
 
                     </div>
@@ -995,19 +1012,19 @@
 
                         <a
                             class="pdf-action"
-                            href="Dossier_EN.pdf"
+                            href="Dossier_ES.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            OPEN FULL SCREEN ↗
+                            ABRIR EN PANTALLA COMPLETA ↗
                         </a>
 
                         <a
                             class="pdf-action download"
-                            href="Dossier_EN.pdf"
-                            download="DGILA-Studios-Brochure.pdf"
+                            href="Dossier_ES.pdf"
+                            download="DGILA-Studios-Dossier.pdf"
                         >
-                            DOWNLOAD PDF ↓
+                            DESCARGAR PDF ↓
                         </a>
 
                     </div>
@@ -1017,25 +1034,23 @@
                 <div class="pdf-viewer">
 
                     <iframe
-                        src="Dossier_EN.pdf#view=FitH"
-                        title="DGILA Studios Custom Quiz Apps Brochure"
+                        src="Dossier_ES.pdf#view=FitH"
+                        title="Dossier de apps de tests personalizadas de DGILA Studios"
                         loading="lazy"
                     ></iframe>
 
                 </div>
 
                 <div class="pdf-footer">
-
-                    Prefer to open the brochure separately?
+                    ¿Prefieres abrir el dossier por separado?
 
                     <a
-                        href="Dossier_EN.pdf"
+                        href="Dossier_ES.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        View the PDF in a new tab
+                        Ver el PDF en una pestaña nueva
                     </a>.
-
                 </div>
 
             </div>
@@ -1044,32 +1059,14 @@
 
     </main>
 
-    <!-- IMAGE ZOOM MODAL -->
-
-    <div
-        class="image-zoom-modal"
-        id="imageZoomModal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Enlarged webpage image"
-        onclick="if (event.target === this) closeImageZoom()"
-    >
-
-        <button
-            class="image-zoom-close"
-            type="button"
-            onclick="closeImageZoom()"
-            aria-label="Close enlarged image"
-        >
-            &times;
-        </button>
-
-        <img
-            id="imageZoomed"
-            src="header.jpg"
-            alt="Enlarged DGILA Studios webpage preview"
-        >
-
+    <!-- MODAL PARA AMPLIAR LA IMAGEN -->
+    <div class="image-zoom-modal" id="imageZoomModal" role="dialog"
+         aria-modal="true" aria-label="Imagen ampliada de la página web"
+         onclick="if (event.target === this) closeImageZoom()">
+        <button class="image-zoom-close" type="button" onclick="closeImageZoom()"
+                aria-label="Cerrar imagen ampliada">&times;</button>
+        <img id="imageZoomed" src="header.jpg"
+             alt="Vista ampliada de la página web de DGILA Studios">
     </div>
 
     <!-- VIDEO DEMO MODAL -->
@@ -1089,13 +1086,13 @@
                 class="modal-close"
                 type="button"
                 onclick="closeDemo()"
-                aria-label="Close video"
+                aria-label="Cerrar vídeo"
             >
                 &times;
             </button>
 
             <div class="video-heading" id="videoTitle">
-                See Our App in <span>Action</span>
+                Descubre la app en <span>funcionamiento</span>
             </div>
 
             <div class="video-container">
@@ -1107,13 +1104,13 @@
                     preload="metadata"
                 >
                     <source src="app-demo.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
+                    Tu navegador no admite la reproducción de vídeo HTML.
                 </video>
 
             </div>
 
             <p class="video-caption">
-                A real example of an interactive quiz app by DGILA Studios.
+                Un ejemplo real de una app de tests interactiva de DGILA Studios.
             </p>
 
         </div>
@@ -1123,10 +1120,8 @@
     <!-- FOOTER -->
 
     <footer>
-
         <strong>DGILA Studios</strong><br>
-
-        Custom quiz apps and interactive learning experiences.<br>
+        Apps de tests personalizadas y experiencias de aprendizaje interactivas.<br>
 
         <a
             href="mailto:dgila.studios@gmail.com"
@@ -1138,11 +1133,10 @@
         <br>
 
         &copy; <span id="year">2026</span> DGILA Studios.
-        All rights reserved.
-
+        Todos los derechos reservados.
     </footer>
 
-   
+
 <script>
 
     // ==========================================
@@ -1183,7 +1177,7 @@
 
                 image.setAttribute("tabindex", "0");
                 image.setAttribute("role", "button");
-                image.setAttribute("aria-label", "Tap to enlarge image");
+                image.setAttribute("aria-label", "Toca para ampliar la imagen");
 
                 image.addEventListener("click", openImageZoom);
                 image.addEventListener("keydown", handleImageKeydown);
