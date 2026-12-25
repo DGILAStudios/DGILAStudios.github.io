@@ -267,15 +267,59 @@
             text-align: center;
         }
 
-         .demo-example-heading p.yellow {
-        color: #EFB810 !important;
-        font-size: 18px;
-        font-weight: bold;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        margin-bottom: 16px;
+        .demo-example-heading .yellow {
+            display: inline-block;
+            color: #ffd34e;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 211, 78, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 190, 30, 0.08);
+            box-shadow: 0 0 22px rgba(255, 190, 30, 0.06);
         }
-        
+
+        .demo-audience {
+            display: inline-block;
+            margin: 0 auto 18px;
+            padding: 7px 13px;
+            border: 1px solid rgba(22, 186, 255, 0.28);
+            border-radius: 999px;
+            background: rgba(22, 186, 255, 0.07);
+            color: #9edfff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .demo-cta {
+            max-width: 560px;
+            margin: 25px auto 0;
+            padding: 22px 20px;
+            border: 1px solid rgba(22, 186, 255, 0.28);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(10, 35, 66, 0.78), rgba(5, 18, 38, 0.92));
+            box-shadow: 0 12px 35px rgba(0, 100, 255, 0.10);
+        }
+
+        .demo-cta p {
+            color: #c4d4e9;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .demo-cta strong {
+            color: #f4f7ff;
+        }
+
+        .demo-cta .button {
+            padding: 12px 18px;
+        }
+
 
         .demo-example-heading {
             margin-bottom: 24px;
@@ -706,6 +750,27 @@
                 border-radius: 6px;
             }
 
+            .demo-audience {
+                font-size: 10px;
+                letter-spacing: 0.6px;
+                padding: 7px 10px;
+            }
+
+            .demo-cta {
+                padding: 20px 14px;
+                margin-top: 20px;
+            }
+
+            .demo-cta p {
+                font-size: 13px;
+            }
+
+            .demo-cta .button {
+                width: 100%;
+                white-space: normal;
+                text-align: center;
+            }
+
             .brochure {
                 margin-top: 55px;
                 padding-top: 38px;
@@ -894,15 +959,19 @@
 
                 <p class="yellow">A practical example</p>
 
+                <div class="demo-audience">
+                    Designed for students &amp; independent learners
+                </div>
+
                 <h2>
-                    Your Content.<br>
+                    Your Study Materials.<br>
                     <span>Your Own Quiz App.</span>
                 </h2>
 
                 <p>
-                    See how your study materials can become an interactive
-                    learning experience, designed around your content
-                    and your audience.
+                    Turn your notes, lessons and study resources into an
+                    interactive quiz experience that helps learners practise,
+                    test their knowledge and learn at their own pace.
                 </p>
 
             </div>
@@ -910,9 +979,23 @@
             <img
                 class="demo-example-image"
                 src="demoquiz.jpg"
-                alt="DGILA Studios custom quiz app example with a free 15-question demo"
+                alt="DGILA Studios custom quiz app example offering a free 15-question demo"
                 loading="lazy"
             >
+
+            <div class="demo-cta">
+                <p>
+                    <strong>Want to see how your own content could become a quiz app?</strong><br>
+                    Request a free, no-obligation demo with 15 questions based on your materials.
+                </p>
+
+                <a
+                    class="button button-primary"
+                    href="mailto:dgila.studios@gmail.com?subject=Free%20Quiz%20App%20Demo%20Request"
+                >
+                    REQUEST YOUR FREE DEMO ✉
+                </a>
+            </div>
 
         </section>
 
@@ -1516,3 +1599,4 @@
 
 </body>
 </html>
+
